@@ -60,33 +60,41 @@ def main(args=None):
     try:
         controller = connect(control_port=(args.address, args.ctrlport))
     except:
-        print("Woops, controller connect failed, pls check ControlPort")
+        print("Woops, connect failed")
+        sys.exit(1)
+
+    try:
+        pid = controller.get_pid()
+    except:
+        print("Woops, pid failed")
         sys.exit(1)
 
     try:
         desc = controller.get_network_status(default=None)
     except:
-        print("Woops, controller network status failed")
+        print("Woops, desc failed")
         sys.exit(1)
-
-    pid = controller.get_pid()
 
     try:
         version = str(controller.get_version()).split()[0]
-        uptime = short_time_label(time.time() - start_time(pid))
-        flags = ", ".join(desc.flags if desc else ["none"])
-        print(HEADER_LINE.format(version=version, uptime=uptime, flags=flags))
     except:
         print("Woops, version failed")
         sys.exit(1)
 
-    policy = controller.get_exit_policy()
+    uptime = short_time_label(time.time() - start_time(pid))
+    flags = ", ".join(desc.flags if desc else ["none"])
+    print(HEADER_LINE.format(version=version, uptime=uptime, flags=flags))
+
+    try:
+        policy = controller.get_exit_policy()
+    except:
+        print("Woops, policy failed")
+        sys.exit(1)
 
     relays = {}  # address => [orports...]
     relays = parse_consensus(
         relays, "/var/lib/tor/" + args.suffix + "/cached-consensus"
     )
-
     categories = collections.OrderedDict(
         (
             (INBOUND_OR_FROM_RELAY, []),
@@ -98,9 +106,14 @@ def main(args=None):
             (OUTBOUND_UNKNOWN, []),
         )
     )
-
     exit_connections = {}  # count connections per remote port
-    port_or = controller.get_listeners(Listener.OR)[0][1]
+
+    try:
+        port_or = controller.get_listeners(Listener.OR)[0][1]
+    except:
+        print("Woops, port_or failed")
+        sys.exit(1)
+
 
     # classify connections
     try:
@@ -126,7 +139,7 @@ def main(args=None):
             else:
                 categories[OUTBOUND_UNKNOWN].append(conn)
     except:
-        print("Woops, get connections failed")
+        print("Woops, conn failed")
         sys.exit(1)
 
     # prettify statistic output
