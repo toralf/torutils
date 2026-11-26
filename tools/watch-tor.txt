@@ -1,4 +1,4 @@
-#################### known bugs
+#################### known bugs / trace info
 Bug:     /
 #################### protocol warnings
 Attempt by \[scrubbed\] to open a stream
@@ -22,11 +22,16 @@ Your log may contain sensitive information
 #################### ignoreable notices and warnings
 connection_edge_process_relay_cell (at origin) failed.
 Detected possible compression bomb with input size
+TLS error: expecting an rsa key
 FamilyId was configured, but MyFamily was not.
+HSDir cache exceeded limit
+Interrupt: we have stopped accepting new connections,
+Removed .* bytes by killing .* circuits
 Sudden decrease in circuit RTT
 Unable to decompress HTTP body
 Unable to send INTRODUCE2 cell to the service.
-Interrupt: we have stopped accepting new connections,
+Unhandled OpenSSL errors found at
+We're low on memory (cell queues total alloc:
 Your network connection speed appears to have changed.
 #################### harmless
 All current guards excluded by path restriction type 2; using an additional guard.
