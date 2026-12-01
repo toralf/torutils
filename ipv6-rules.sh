@@ -136,7 +136,7 @@ function __create_ipset() {
 }
 
 # curl -s 'https://onionoo.torproject.org/summary?search=flag:authority' -o - |\
-#   jq -r '.relays[].a' | grep -F ':' | tr -d '][", ' | sort -V | xargs -r
+#   jq -r '.relays[].a' | grep -F ':' | tr -d '][", ' | sort | xargs -r
 # getent ahostsv6 snowflake-01.torproject.net. snowflake-02.torproject.net. | awk '{ print $1 }' | sort -uV
 function fill_trustset() {
   (
@@ -245,12 +245,10 @@ trustset="torutils-trust-v6"   # Tor authorities and snowflake servers
 
 # hashes and ipsets are sized with respect to RAM in GiB
 ram=$(awk '/MemTotal/ { print int ($2 / 1024 / 1024) }' /proc/meminfo)
-if [[ $ram -gt 4 ]]; then
-  max=$((2 ** 20)) # 1M
-elif [[ $ram -gt 1 ]]; then
+if [[ $ram -gt 1 ]]; then
   max=$((2 ** 19)) # 512 K
 else
-  max=$((2 ** 18)) # 256K, 40 MiB per hash, 75 MiB for conntrack
+  max=$((2 ** 17)) # 128 K
 fi
 netmask=${TORUTILS_NETMASK_V6:-64}
 

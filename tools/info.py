@@ -114,7 +114,6 @@ def main(args=None):
         print("Woops, port_or failed")
         sys.exit(1)
 
-
     # classify connections
     try:
         for conn in get_connections(resolver=args.resolver, process_pid=pid):

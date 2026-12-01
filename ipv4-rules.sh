@@ -251,12 +251,10 @@ trustset="torutils-trust-v4"   # Tor authorities and snowflake servers
 
 # hashes and ipsets are sized with respect to RAM in GiB
 ram=$(awk '/MemTotal/ { print int ($2 / 1024 / 1024) }' /proc/meminfo)
-if [[ $ram -gt 4 ]]; then
-  max=$((2 ** 20)) # 1M
-elif [[ $ram -gt 1 ]]; then
+if [[ $ram -gt 1 ]]; then
   max=$((2 ** 19)) # 512 K
 else
-  max=$((2 ** 18)) # 256K, 40 MiB per hash, 75 MiB for conntrack
+  max=$((2 ** 17)) # 128 K, 20 MiB per hash, 40 MiB for conntrack
 fi
 netmask=${TORUTILS_NETMASK_V4:-32}
 
