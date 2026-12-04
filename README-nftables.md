@@ -5,7 +5,7 @@
 Few tools for a Tor relay.
 
 This guide is about the _nftables_ variant.
-For _iptables_ (the scripted solution) proceed with [README-iptables.md](./README-iptables.md).
+Hint: For _iptables_ (the scripted solution) proceed with [README-iptables.md](./README-iptables.md).
 
 ## DDoS protection
 
@@ -51,7 +51,7 @@ nft -f <file>
 
 If the Tor server works as expected - enjoy it.
 Persist the ruleset in _/etc/nftables.conf_ (make a backup before).
-If something went wrong then restore the backup.
+If something went wrong then restore the backup and run the 2 commands above again.
 Check the [Configuration](#configuration) section for more info before.
 
 ### The Rule Set
@@ -71,31 +71,31 @@ But the block is effective for all Tor instances at a system.
 
 ³ Avoid overblocking even if the _source_ and/or the local system are rebooted few times in a row.
 
-I developed a [script](./tools/get_blocked_relays.sh) to check for blocked Tor relays.
-As time of writing about 0.3% of blocked ip addresses belong to Tor relays.
+I developed a [script](./tools/get_blocked_relays.sh) to query remote Tor server for blocked Tor relays.
+As time of writing up to 0.5% (ipv4) and 2% (ipv6) of Tor relays are blocked.
 
 ### Configuration
 
 If you run more than 1 Tor instance at the same system then put all [Tor ip address, Tor OR port] pairs
-into the `tor_v4` and `tor_v6` set respectively yourself.
-For a Snowflake standalone proxy or to configure additional local services use
-[nftables-ingress-full.conf](./nftables-ingress-full.conf) and change it for your needs.
+into the `tor_v4` and `tor_v6` set.
+For a Snowflake standalone proxy or to open more local ports use
+[nftables-ingress-full.conf](./nftables-ingress-full.conf).
 
 I do tweak certain sysctl settings under _/etc/sysctl.d/_.
 The [generic](https://github.com/toralf/tor-relays/blob/main/playbooks/roles/setup_common/files/20generic.conf)
 ones are inspired by [KSPP](https://kspp.github.io/Recommended_Settings#sysctls).
 The [packet filter](https://github.com/toralf/tor-relays/blob/main/playbooks/roles/setup_common/tasks/base.yaml#L98)
-settings were derived from metrics for my tiny VPS instances and my fat bare metal server.
+settings were derived from inspecting metrics for my tiny VPS instances and at my bare metal server.
 
 ### Metrics
 
-The script [metrics-firewall.sh](./metrics-firewall.sh) exports firewall metrics into a Prometheus file.
+The script [metrics-firewall.sh](./metrics-firewall.sh) exports firewall metrics in Prometheus format.
 More details are in [dashboards](./dashboards/README.md).
 I mainly use the dashboard [node.json](./dashboards/node.json) and [tor-relay.json](./dashboards/tor-relay.json).
 
 ## Avoid abuse complaints / server blocking
 
-For _iptables_ proceed with [README-iptables.md](./README-iptables.md#avoid-abuse-complaints--server-blocking).
+Hint: For _iptables_ proceed with [README-iptables.md](./README-iptables.md#avoid-abuse-complaints--server-blocking).
 
 Every then and when Tor relay operators do get undesired abuse complaints from their hoster.
 Details are in [this](https://gitlab.torproject.org/tpo/network-health/analysis/-/issues/105) ticket.

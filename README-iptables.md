@@ -5,7 +5,7 @@
 Few tools for a Tor relay.
 
 This guide is about the _iptables_ variant (the scripted solution).
-For _nftables_ proceed with [README-nftables.md](./README-nftables.md).
+Hint: For _nftables_ proceed with [README-nftables.md](./README-nftables.md).
 
 ## Block DDoS
 
@@ -192,7 +192,7 @@ More details plus few Grafana dashboards are [here](./dashboards/README.md).
 
 ## Avoid abuse complaints / server blocking
 
-For _nftables_ proceed with [README-nftables.md](./README-nftables.md#avoid-abuse-complaints--server-blocking).
+Hint: For _nftables_ proceed with [README-nftables.md](./README-nftables.md#avoid-abuse-complaints--server-blocking).
 
 Every then and when I get an undesired abuse complaint from my hoster.
 To avoid this I developed [ipv4-rules-egress.sh](./ipv4-rules-egress.sh) for my Tor instances running at Hetzner.
