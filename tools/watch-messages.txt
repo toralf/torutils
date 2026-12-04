@@ -3,7 +3,7 @@ auth could not identify password for
 blocked for more than
 BUG:
 Call Trace:
-conntrack
+ conntrack
  cut here
 device reported invalid
 glibc-gentoo-hardened-check
